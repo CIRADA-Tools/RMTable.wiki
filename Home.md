@@ -14,9 +14,9 @@ This package has not yet been released through PyPi (soon!). For now, it must be
 Dependencies: astropy, numpy
 
 ## Usage
-To add the package to your Python path and import it, use the following code (substituting in the directory where you've downloaded RMTable):
-`import sys
-sys.path.append('/path/to/RMTable/')
+To add the package to your Python path and import it, use the following code (substituting in the directory where you've downloaded RMTable):  
+`import sys  
+sys.path.append('/path/to/RMTable/')  
 import rmtable as RMT
 `
 
