@@ -9,18 +9,20 @@ This repository also contains the consolidated RM catalog, in the RMTable format
 
 
 ## Installation
-This package has not yet been released through PyPi (soon!). For now, it must be downloaded [(here)](https://github.com/CIRADA-Tools/RMTable/archive/refs/heads/master.zip) and included in your Python path manually.
+
+This package is available through PyPi and can be installed through pip in the usual way: `pip install RMTable`. Note that the consolidated catalog is not included with the install, and will have to be downloaded from the [Github repository](https://github.com/CIRADA-Tools/RMTable).
+
+Alternatively, it can be downloaded [(here)](https://github.com/CIRADA-Tools/RMTable/archive/refs/heads/master.zip) and either installed using setup.py (`python setup.py install`) or included in your Python path manually.
 
 Dependencies: astropy, numpy
 
-## Usage
-To add the package to your Python path and import it, use the following code (substituting in the directory where you've downloaded RMTable):  
-`import sys`  
-`sys.path.append('/path/to/RMTable/')`  
-`import rmtable as RMT`
+## Package Usage
+After installation, the package can be imported in the usual way: `import rmtable`
 
 The main functions are listed here (add link to function page).
 
 Examples of common uses of the package are here (add link to examples page)
 
+## Consolidated catalog Usage
+(TO-DO)
 
