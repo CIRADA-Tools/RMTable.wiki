@@ -48,9 +48,6 @@ standard_rm_method, standard_pol_bias, standard_telescope, standard_classificati
 ## RMTable class methods
 The following methods are defined for RMTable objects:
 
-**update_details(self)**  
-Updates the properties of the object (size, column list, etc) from the current state of the table attribute. This method is called automatically in operations that modify the table, such as adding or removing columns, merging tables, etc.
-
 **copy(self)**  
 Creates a new copy of the RMTable and returns it.
 
@@ -66,9 +63,6 @@ Write the RMTable for a tab-separated-variable (ASCII) file.
 **read_tsv(self,filename)**  
 Read a tab-separated-variable (ASCII) file into an RMTable (overwrites any current contents of the RMTable object).
 
-**to_numpy(self)**  
-Converts the RMTable to a numpy ndarray (with named columns).
-
 **input_numpy(self,array,verbose=False,verify=True,keep_cols=[],coordinate_system='icrs')**  
 Convert contents of a Numpy ndarray (Numpy's version of a table) into an RMTable (overwrites current RMTable contents).  
 Requires that array has named columns matching standard column names. Will automatically fill in missing columns with default values. Non-standard columns listed in keep_cols will be kept, otherwise they will be discarded.  
@@ -76,9 +70,6 @@ verbose (Boolean): report missing columns
 verify (Boolean): check if values conform to standard.  
 keep_cols (list): List of extra columns to keep.  
 coordinate_system (str): name of coordinate frame for ra and dec columns (typically 'fk5' or 'icrs'). If the equatorial coordinates are not in 'icrs', they will be converted to 'icrs' when building the RMTable.  
-
-**to_pandas(self)**  
-Converts the RMTable to a pandas dataframe.
 
 **verify_columns(self)**  
 Checks that each of the standard columns is present in the table. Prints any extra or missing columns.
@@ -100,6 +91,15 @@ Adds any columns that are part of the RMTable standard that are not present with
 
 **remove_column(self,name)**  
 Removes the named column from the table.
+
+**to_numpy(self)**  
+Converts the RMTable to a numpy ndarray (with named columns).
+
+**to_pandas(self)**  
+Converts the RMTable to a pandas dataframe.
+
+**update_details(self)**  
+Updates the properties of the object (size, column list, etc) from the current state of the table attribute. This method is called automatically in operations that modify the table, such as adding or removing columns, merging tables, etc.
 
 
 
