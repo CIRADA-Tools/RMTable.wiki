@@ -15,10 +15,9 @@ Dependencies: astropy, numpy
 
 ## Usage
 To add the package to your Python path and import it, use the following code (substituting in the directory where you've downloaded RMTable):  
-`import sys  
-sys.path.append('/path/to/RMTable/')  
-import rmtable as RMT
-`
+`import sys`  
+`sys.path.append('/path/to/RMTable/')`  
+`import rmtable as RMT`
 
 The main functions are listed here (add link to function page).
 
