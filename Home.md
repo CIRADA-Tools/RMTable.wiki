@@ -19,10 +19,6 @@ Dependencies: astropy, numpy
 ## Package Usage
 After installation, the package can be imported in the usual way: `import rmtable`
 
-The main functions are listed here (add link to function page).
+The main functions are listed [here](https://github.com/CIRADA-Tools/RMTable/wiki/Functions).
 
-Examples of common uses of the package are here (add link to examples page)
-
-## Consolidated catalog Usage
-(TO-DO)
-
+Examples of common uses of the package are [here](https://github.com/CIRADA-Tools/RMTable/wiki/Examples).
