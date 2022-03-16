@@ -1,6 +1,6 @@
 # RMTable
 
-RMTable is a Python3 package for radio astronomy. It's purpose is to facilitate the creation, access, and manipulation of Faraday rotation measure catalogs in the RMTable format, as defined by Van Eck et al. 2022 (in prep).
+RMTable is a Python3 package for radio astronomy. It's purpose is to facilitate the creation, access, and manipulation of Faraday rotation measure catalogs in the RMTable format, as defined by Van Eck et al. 2022 (submitted).
 
 The package defines the rmtable class, which serves as a wrapper around an Astropy Table and ensures that all the necessary columns are included.
 
@@ -15,6 +15,8 @@ This package is available through PyPi and can be installed through pip in the u
 Alternatively, it can be downloaded [(here)](https://github.com/CIRADA-Tools/RMTable/archive/refs/heads/master.zip) and either installed using setup.py (`python setup.py install`) or included in your Python path manually.
 
 Dependencies: astropy, numpy
+
+**Note:** the consolidated catalogs are not installed with the Python package. They must be downloaded manually from the main [Github page](https://github.com/CIRADA-Tools/RMTable).
 
 ## Package Usage
 After installation, the package can be imported in the usual way: `import rmtable`
