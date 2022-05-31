@@ -2,11 +2,12 @@ The first example shows how to perform basic read/write operations and catalog e
 
 ```
 import numpy as np
-import rmtable as RMT
+from rmtable import RMTable
+from astropy.coordinates import SkyCoord
 
 
 #Reading in an RMTable from FITS:
-catalog=RMT.read_FITS('VanEck2011_table.fits')
+catalog=RMTable.read('VanEck2011_table.fits')
 print(catalog)
 
 #Get the list of columns present in table:
@@ -30,14 +31,15 @@ print(catalog[selection])
 #Multiple selections are combined using numpy's logical_and function.
 
 
-#If you prefer numpy arrays or pandas dataframes, convert to those:
-print(catalog.to_numpy())
+#If you prefer numpy arrays or pandas dataframes, convert to those
+print(catalog.as_array())
 print(catalog.to_pandas())
 
 
 #Saving a sub-catalog:
 subcatalog=catalog[selection]
-subcatalog.write_FITS('subcatalog.fits',overwrite=True)
+subcatalog.write('subcatalog.fits',overwrite=True)
+
 
 ```
 
@@ -48,38 +50,56 @@ import numpy as np
 import rmtable as RMT
 import astropy.coordinates as ac
 
-#Read in machine-readable table of catalog, into numpy ndarray.
-#Note the fixed width columns are set with the 'delimiter' keyword.
+#How to convert other tables containing RMs into RMTables.
+#Read in machine-readable table (fixed-width ASCII file) of catalog,
+#into numpy ndarray. Note the fixed width columns are set with the delimiter 
+#keyword. Columns that match the standard are given names in the standard, 
+#to allow direct conversion; other columns must avoid name conflicts with
+#standard columns.
 cat=np.genfromtxt('VanEck2011.dat',encoding=None,dtype=None,
                   delimiter=[6,6,3,3,5,2,2,3,3,5,4,5,3,5,3,7,5],
-                    names=['l','b','rah','ram','ra','dec_sign','decd','decm','dec',
-                    		'stokesI','polint','rm','rm_err',
-                    		'RMSynth','dRMsynth','NVSSRM','dNVSSRM'])
+                    names=['l','b','rah','ram','ras','dec_sign','decd',
+                           'decm','decs','stokesI','polint','rm','rm_err',
+                           'RMSynth','dRMsynth','NVSSRM','dNVSSRM'])
+#Setting the column names correctly is important to get the data into the RMTable.
+# Columns with incorrect names are ignored in the conversion process.
 
-#Convert sexigessimal coordinates into decimal degrees, using astropy.coordinates:
+
+
+#The RA and Dec columns must be converted from sexigessimal to decimal.
+#The easiest way is to use Astropy's capability to read 'hms dms' strings:
 ra_strings=np.char.add(np.char.add(np.char.add(cat['rah'].astype(str),'h'),
-					np.char.add(cat['ram'].astype(str),'m')),
-						np.char.add(cat['ra'].astype(str),'s'))
-dec_strings=np.char.add(cat['dec_sign'],np.char.add(np.char.add(
-				np.char.add(cat['decd'].astype(str),'d'),
-				np.char.add(cat['decm'].astype(str),'m')),
-				np.char.add(cat['dec'].astype(str),'s')))
-coords=ac.SkyCoord(ra_strings,dec_strings,frame='fk5')
+                                   np.char.add(cat['ram'].astype(str),'m')),
+                                   np.char.add(cat['ras'].astype(str),'s'))
+dec_strings=np.char.add(cat['dec_sign'],
+                        np.char.add(np.char.add(np.char.add(cat['decd'].astype(str),'d'),
+                                                np.char.add(cat['decm'].astype(str),'m')),
+                                                np.char.add(cat['decs'].astype(str),'s')))
+coords=SkyCoord(ra_strings,dec_strings,frame='fk5')
+#Adding final decimal coordinate columns in to the numpy table:
+cat=np.lib.recfunctions.append_fields(cat,['ra','dec'],[coords.ra.deg,coords.dec.deg])
 
-#Perform unit conversions where appropriate:
-cat['polint']=cat['polint']/1e3 #convert to mJy to Jy
-cat['stokesI']=cat['stokesI']/1e3  #convert to mJy to Jy
 
-#Convert numpy array to RMTable object:
-table=RMT.RMTable().input_numpy(cat,verbose=True,verify=True)
+#Step 2: do necessary unit conversions to match RMTable convention.
+#In this example, converting fluxes from mJy in the input table to Jy in the RMTable.
+cat['polint']=cat['polint']/1e3
+cat['stokesI']=cat['stokesI']/1e3
 
-#Input proper coordinates. 
-#This is done after converting the table, because of complications 
-# involving integer vs float typing in tables.
-table.table['ra']=coords.ra.deg
-table.table['dec']=coords.dec.deg
+#Step 3: convert to RMTable. It will automatically identify which columns are
+#        part of the standard and which are not, based on the column names.
+##table = RMTable(cat)
+table=RMTable.input_numpy(cat,verbose=True,verify=True,coordinate_system='fk5')
+#Tt will report which columns were used or ignored, and which
+#are missing and filled with blanks.
+#If verify=True, it will check that the numerical values are as expected.
+#This typically means things like angle conventions (i.e. polarization angles 
+#from [0,180)).
+#The coordinate system must be specified to ensure that coordinates are 
+#successfully converted to ICRS.
 
-#Enter source-independent values derived from the paper text:
+
+#Step 4: add any information that wasn't in the input table (but is in the text
+#        of the paper. Most important is the catalog bibcode.
 table['catalog']='2011ApJ...728...97V'
 table['rm_method']='EVPA-linear fit'
 table['ionosphere']='None'
@@ -92,10 +112,16 @@ table['Nchan']=14
 table['noise_chan']=2e-3
 table['int_time']=120
 
-#Verify the values conform to the standard (within limits, using standard strings):
+#The following lines check the table values for conformance with the standard
+# (within limits, and using standard string values where applicable).
+table.verify_columns()
 table.verify_limits()
 table.verify_standard_strings()
 
-#Write to FITS file:
-table.write_FITS('VanEck2011_table.fits',overwrite=True)
+
+#Step 5: Save the RMTable. All formats supported by astropy are supported.
+table.write('VanEck2011_table.fits',overwrite=True)
+
+
+
 ```
