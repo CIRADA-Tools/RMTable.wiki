@@ -1,4 +1,4 @@
-The first example shows how to perform basic read/write operations and catalog exploration/manipulation (using the example catalog available in the Github repository):
+The first example shows how to perform basic read/write operations and catalog exploration/manipulation (using the example catalog available in the Github repository in the examples/ directory):
 
 ```
 import numpy as np
@@ -43,7 +43,7 @@ subcatalog.write('subcatalog.fits',overwrite=True)
 
 ```
 
-The second example demonstrates how a machine-readable table of an existing RM catalog can be converted to an RMTable (the machine readable table is also available in the Github repository.):
+The second example demonstrates how a machine-readable table of an existing RM catalog can be converted to an RMTable (the machine readable table is also available in the Github repository in the examples/ directory.):
 
 ```
 import numpy as np
