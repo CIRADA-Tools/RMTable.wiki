@@ -2,7 +2,7 @@
 
 RMTable is a Python3 package for radio astronomy. It's purpose is to facilitate the creation, access, and manipulation of Faraday rotation measure catalogs in the RMTable format, as defined by Van Eck et al. 2022 (submitted).
 
-The package defines the rmtable class, which serves as a wrapper around an Astropy Table and ensures that all the necessary columns are included.
+The package defines the rmtable class, which is derived from the Astropy Table class and provides some useful functions to add all the standard columns, check conformance with the standard, and manage relevant metadata like UCDs.
 
 This repository also contains the consolidated RM catalog, in the RMTable format. This catalog is free for anyone to use, although we request that if you publish any work using the catalog, please explicitly state which version of the catalog you have used, provide a link to repository, and cite the catalog description paper (Van Eck et al. 2022) once it is published.
 
