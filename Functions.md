@@ -1,7 +1,8 @@
 ## RMTable-specific methods
 
 All of the functions in the `rmtable` module are contained within the `RMTable` class. This class is derived from the Astropy.Table class, and inherits all of its methods and functionality.  we have added some additional methods to deal with needs specific to the RMTable format; we list these below along with some of the more important inherited Astropy.Table methods:
-****
+
+
 **read(filename, \*args)**  
 Pass-through function to the astropy [Table reader](https://docs.astropy.org/en/stable/api/astropy.table.Table.html#astropy.table.Table.read); can read any file format accepted by that reader. Note that the default reader does not automatically identify .tsv files, so either the dedicated read function (read_tsv()) or manually setting the format keyword is needed for that format.
 
