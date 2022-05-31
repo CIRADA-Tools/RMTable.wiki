@@ -19,7 +19,7 @@ Dependencies: astropy, numpy
 **Note:** the consolidated catalogs are not installed with the Python package. They must be downloaded manually from the main [Github page](https://github.com/CIRADA-Tools/RMTable).
 
 ## Package Usage
-After installation, the package can be imported in the usual way: `import rmtable`
+After installation, RMTable class can be imported to be used: `from rmtable import RMTable`
 
 The main functions are listed [here](https://github.com/CIRADA-Tools/RMTable/wiki/Functions).
 
