@@ -47,7 +47,7 @@ The second example demonstrates how a machine-readable table of an existing RM c
 
 ```
 import numpy as np
-import rmtable as RMT
+from rmtable import RMTable
 import astropy.coordinates as ac
 
 #How to convert other tables containing RMs into RMTables.
